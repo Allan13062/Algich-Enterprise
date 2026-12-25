@@ -1,0 +1,10 @@
+import L_ from './hero-left.jpg';
+import R_ from './hero-right.jpg';
+import f_ from './flights.jpg';
+import t_ from './freight.jpg';
+import x_ from './taxi.jpg';
+import s_ from './tours.jpg';
+import w_ from './courier.jpg';
+import logo from './logo.png';
+export const LOGO=logo;
+export const P={L:L_,R:R_,f:f_,t:t_,x:x_,s:s_,w:w_};
