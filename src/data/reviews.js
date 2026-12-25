@@ -1,0 +1,1 @@
+export const reviews=[['Nairobi','Our staff transfers arrived on time and billing was clear.'],['London','The safari plan was easy to follow from airport to camp.'],['Dubai','We always knew where our cargo was.']];
