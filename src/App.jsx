@@ -12,6 +12,7 @@ import Stats from './components/Stats.jsx';
 import Tracking from './components/Tracking.jsx';
 import Tours from './components/Tours.jsx';
 import Footer from './components/Footer.jsx';
+import WhatsAppButton, {waLink} from './components/WhatsAppButton.jsx';
 
 export default function App(){
  const [tab,setTab]=useState('Flights'),[dialog,setDialog]=useState(null),[notice,setNotice]=useState('');
