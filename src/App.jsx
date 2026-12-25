@@ -35,6 +35,10 @@ export default function App(){
   <Services pick={pick}/><Stats/><Tracking/><Tours pick={pick}/><Footer pick={pick}/>
   {dialog==='auth'&&<AuthDialog onClose={()=>setDialog(null)}/>}
   {dialog==='account'&&user&&<Account onClose={()=>setDialog(null)}/>}
-  {notice&&<Dialog title="Your request" onClose={()=>setNotice('')}><p>{notice}</p></Dialog>}
+  {notice&&<Dialog title="Your request" onClose={()=>setNotice('')}>
+  <p>{notice}</p>
+  <a className="btn inline-block mt-4" target="_blank" rel="noreferrer"
+    href={waLink('Hello, I need help with my booking. '+notice)}>Message us on WhatsApp</a>
+</Dialog>}
  </div>;
 }
