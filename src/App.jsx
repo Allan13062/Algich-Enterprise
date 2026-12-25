@@ -14,12 +14,16 @@ import Tours from './components/Tours.jsx';
 import Footer from './components/Footer.jsx';
 import WhatsAppButton, {waLink} from './components/WhatsAppButton.jsx';
 
+import Staff from './auth/Staff.jsx';
+import {api} from './lib/api.js';
+
 export default function App(){
  const [tab,setTab]=useState('Flights'),[dialog,setDialog]=useState(null),[notice,setNotice]=useState('');
  const {user}=useAuth();
  const send=async q=>{
-  const {error}=await saveQuote(q);
+  const {data,error}=await saveQuote(q);
   if(error)holdQuote(q);
+  else api('notify',{quoteId:data.id}).catch(()=>{});
   setDialog(null);
   setNotice(error?'We could not save your request. Please try again or call us.':'Your '+q.service+' request is saved. You can see it under My account.');
  };
@@ -34,7 +38,8 @@ export default function App(){
   <TopBar/><Header pick={pick} onAccount={()=>setDialog(user?'account':'auth')}/><Hero tab={tab} setTab={setTab} onDone={submit}/>
   <Services pick={pick}/><Stats/><Tracking/><Tours pick={pick}/><Footer pick={pick}/><WhatsAppButton/>
   {dialog==='auth'&&<AuthDialog onClose={()=>setDialog(null)}/>}
-  {dialog==='account'&&user&&<Account onClose={()=>setDialog(null)}/>}
+  {dialog==='account'&&user&&<Account onClose={()=>setDialog(null)} onStaff={()=>setDialog('staff')}/>}
+  {dialog==='staff'&&user&&<Staff onClose={()=>setDialog(null)}/>}
   {notice&&<Dialog title="Your request" onClose={()=>setNotice('')}>
   <p>{notice}</p>
   <a className="btn inline-block mt-4" target="_blank" rel="noreferrer"
