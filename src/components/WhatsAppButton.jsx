@@ -1,5 +1,5 @@
-export const waLink = text =>
-  'https://wa.me/254717166551?text=' + encodeURIComponent(text);
+export const waLink = (text,phone='254717166551') =>
+  'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
 
 export default function WhatsAppButton(){
   return <a href={waLink('Hello Algich Enterprise, I would like to make a booking.')}
