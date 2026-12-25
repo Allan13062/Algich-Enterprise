@@ -32,7 +32,7 @@ export default function App(){
  const pick=t=>{setTab(t);document.getElementById('book').scrollIntoView()};
  return <div id="top">
   <TopBar/><Header pick={pick} onAccount={()=>setDialog(user?'account':'auth')}/><Hero tab={tab} setTab={setTab} onDone={submit}/>
-  <Services pick={pick}/><Stats/><Tracking/><Tours pick={pick}/><Footer pick={pick}/>
+  <Services pick={pick}/><Stats/><Tracking/><Tours pick={pick}/><Footer pick={pick}/><WhatsAppButton/>
   {dialog==='auth'&&<AuthDialog onClose={()=>setDialog(null)}/>}
   {dialog==='account'&&user&&<Account onClose={()=>setDialog(null)}/>}
   {notice&&<Dialog title="Your request" onClose={()=>setNotice('')}>
