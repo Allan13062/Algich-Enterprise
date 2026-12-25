@@ -11,8 +11,6 @@ import Services from './components/Services.jsx';
 import Stats from './components/Stats.jsx';
 import Tracking from './components/Tracking.jsx';
 import Tours from './components/Tours.jsx';
-import Payments from './components/Payments.jsx';
-import Reviews from './components/Reviews.jsx';
 import Footer from './components/Footer.jsx';
 
 export default function App(){
@@ -33,7 +31,7 @@ export default function App(){
  const pick=t=>{setTab(t);document.getElementById('book').scrollIntoView()};
  return <div id="top">
   <TopBar/><Header pick={pick} onAccount={()=>setDialog(user?'account':'auth')}/><Hero tab={tab} setTab={setTab} onDone={submit}/>
-  <Services pick={pick}/><Stats/><Tracking/><Tours pick={pick}/><Payments/><Reviews/><Footer pick={pick}/>
+  <Services pick={pick}/><Stats/><Tracking/><Tours pick={pick}/><Footer pick={pick}/>
   {dialog==='auth'&&<AuthDialog onClose={()=>setDialog(null)}/>}
   {dialog==='account'&&user&&<Account onClose={()=>setDialog(null)}/>}
   {notice&&<Dialog title="Your request" onClose={()=>setNotice('')}><p>{notice}</p></Dialog>}
