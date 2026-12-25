@@ -8,7 +8,7 @@ Buy algichenterprise.co.ke (cheapest) or .com at truehost.co.ke. Buy the domain 
 ## 2. Database and accounts (Supabase)
 1. Create a project at supabase.com.
 2. SQL Editor: paste supabase/schema.sql and run it once.
-3. Copy `.env.example` to `.env`. Fill in the Project URL and the public anon (publishable) key. Never use the service_role/secret key here.
+3. Copy `.env.example` to `.env`. Fill in the Project URL and the public anon  (publishable) key. Never use the service_role/secret key here.
 4. Authentication > URL Configuration: set Site URL to https://YOUR-DOMAIN. Add https://YOUR-DOMAIN, your workers.dev address and http://localhost:5173 to Redirect URLs.
 
 ## 3. Google and Facebook sign-in
