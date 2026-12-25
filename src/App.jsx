@@ -1,0 +1,41 @@
+import {useState,useEffect} from 'react';
+import {useAuth} from './auth/AuthProvider.jsx';
+import AuthDialog from './auth/AuthDialog.jsx';
+import Account from './auth/Account.jsx';
+import Dialog from './auth/Dialog.jsx';
+import {holdQuote,takeQuote,saveQuote} from './lib/quotes.js';
+import TopBar from './components/TopBar.jsx';
+import Header from './components/Header.jsx';
+import Hero from './components/Hero.jsx';
+import Services from './components/Services.jsx';
+import Stats from './components/Stats.jsx';
+import Tracking from './components/Tracking.jsx';
+import Tours from './components/Tours.jsx';
+import Payments from './components/Payments.jsx';
+import Reviews from './components/Reviews.jsx';
+import Footer from './components/Footer.jsx';
+
+export default function App(){
+ const [tab,setTab]=useState('Flights'),[dialog,setDialog]=useState(null),[notice,setNotice]=useState('');
+ const {user}=useAuth();
+ const send=async q=>{
+  const {error}=await saveQuote(q);
+  if(error)holdQuote(q);
+  setDialog(null);
+  setNotice(error?'We could not save your request. Please try again or call us.':'Your '+q.service+' request is saved. You can see it under My account.');
+ };
+ useEffect(()=>{if(!user)return;setDialog(d=>d==='auth'?null:d);const q=takeQuote();if(q)send(q)},[user?.id]);
+ const submit=(service,details)=>{
+  const q={service,details};
+  if(user)return send(q);
+  holdQuote(q);setDialog('auth');
+ };
+ const pick=t=>{setTab(t);document.getElementById('book').scrollIntoView()};
+ return <div id="top">
+  <TopBar/><Header pick={pick} onAccount={()=>setDialog(user?'account':'auth')}/><Hero tab={tab} setTab={setTab} onDone={submit}/>
+  <Services pick={pick}/><Stats/><Tracking/><Tours pick={pick}/><Payments/><Reviews/><Footer pick={pick}/>
+  {dialog==='auth'&&<AuthDialog onClose={()=>setDialog(null)}/>}
+  {dialog==='account'&&user&&<Account onClose={()=>setDialog(null)}/>}
+  {notice&&<Dialog title="Your request" onClose={()=>setNotice('')}><p>{notice}</p></Dialog>}
+ </div>;
+}
