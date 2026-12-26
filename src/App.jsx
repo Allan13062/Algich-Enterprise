@@ -10,7 +10,6 @@ import Hero from './components/Hero.jsx';
 import Services from './components/Services.jsx';
 import Stats from './components/Stats.jsx';
 import Tracking from './components/Tracking.jsx';
-import Tours from './components/Tours.jsx';
 import Footer from './components/Footer.jsx';
 import WhatsAppButton, {waLink} from './components/WhatsAppButton.jsx';
 
@@ -18,7 +17,7 @@ import Staff from './auth/Staff.jsx';
 import {api} from './lib/api.js';
 
 export default function App(){
- const [tab,setTab]=useState('Flights'),[dialog,setDialog]=useState(null),[notice,setNotice]=useState('');
+ const [tab,setTab]=useState('Airport transfer'),[dialog,setDialog]=useState(null),[notice,setNotice]=useState('');
  const {user}=useAuth();
  const send=async q=>{
   const {data,error}=await saveQuote(q);
@@ -36,7 +35,7 @@ export default function App(){
  const pick=t=>{setTab(t);document.getElementById('book').scrollIntoView()};
  return <div id="top">
   <TopBar/><Header pick={pick} onAccount={()=>setDialog(user?'account':'auth')}/><Hero tab={tab} setTab={setTab} onDone={submit}/>
-  <Services pick={pick}/><Stats/><Tracking/><Tours pick={pick}/><Footer pick={pick}/><WhatsAppButton/>
+  <Services pick={pick}/><Stats/><Tracking/><Footer pick={pick}/><WhatsAppButton/>
   {dialog==='auth'&&<AuthDialog onClose={()=>setDialog(null)}/>}
   {dialog==='account'&&user&&<Account onClose={()=>setDialog(null)} onStaff={()=>setDialog('staff')}/>}
   {dialog==='staff'&&user&&<Staff onClose={()=>setDialog(null)}/>}
