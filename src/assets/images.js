@@ -6,8 +6,7 @@ const ph=(file,by,alt)=>({src:F+'Special:FilePath/'+encodeURIComponent(file)+'?w
 export const P={
  hero:ph('Buffalo Nairobi Skyline Savannah Kenya May19 R1600769.jpg','Tagooty','Buffalo in Nairobi National Park with the city skyline behind'),
  flights:ph('Kenya Airways Flight.jpg','Tmaokisa, CC BY-SA 4.0','Kenya Airways plane parked at JKIA'),
- hotels:ph('Diani Beach, Kenya - 51976371945.jpg','Ninara, CC BY 2.0','Diani Beach on the Kenyan coast'),
- freight:ph("A general view of Mombasa Port on Kenya's Indian Ocean coast.jpg",'MEAACT / Stuart Price','Mombasa Port'),
- transfers:ph('Nairobi Green Park Terminal.jpg','Wikimedia Commons contributor','Green Park bus terminal in Nairobi'),
- safari:ph('Elephants at Amboseli national park against Mount Kilimanjaro.jpg','Amoghavarsha JS','Elephants in Amboseli with Mount Kilimanjaro behind'),
- amboseli:ph('Kilimanjaro from Amboseli.jpg','Sergey Pesterev, CC BY-SA 4.0','Mount Kilimanjaro seen from Amboseli')};
+ hotels:ph('Eritrean Wedding in Nairobi.jpg','Ninaras, CC BY-SA 4.0','A wedding celebration in Nairobi'),
+ city:ph('Nairobi City Skyline.jpg','Raidarmax','Nairobi city seen from Uhuru Park'),
+ courier:ph('Boda boda 5.jpg','Elkanah254','Boda boda motorcycle transport in Nairobi'),
+ hire:ph('Kenya safari.jpg','DEMOSH, CC BY 2.0','Visitors on a drive in the Maasai Mara')};
