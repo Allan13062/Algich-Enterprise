@@ -17,7 +17,7 @@ import Staff from './auth/Staff.jsx';
 import {api} from './lib/api.js';
 
 export default function App(){
- const [tab,setTab]=useState('Airport transfer'),[dialog,setDialog]=useState(null),[notice,setNotice]=useState('');
+ const [tab,setTab]=useState('Travel'),[dialog,setDialog]=useState(null),[notice,setNotice]=useState('');
  const {user}=useAuth();
  const send=async q=>{
   const {data,error}=await saveQuote(q);
