@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {supabase} from '../lib/supabase.js';
 import {waLink} from '../components/WhatsAppButton.jsx';
+import Receipts from './Receipts.jsx';
 import Dialog from './Dialog.jsx';
 function Row({q,customer}){
  const [f,set]=useState(q),[msg,setMsg]=useState('');
@@ -21,5 +22,5 @@ export default function Staff({onClose}){
  const [rows,setRows]=useState([]),[people,setPeople]=useState({}),[msg,setMsg]=useState('Loading…');
  useEffect(()=>{Promise.all([supabase.from('quotes').select('*').order('created_at',{ascending:false}).limit(50),supabase.from('profiles').select('*')]).then(([q,p])=>{
   setMsg(q.error?.message||p.error?.message||'');setRows(q.data||[]);setPeople(Object.fromEntries((p.data||[]).map(x=>[x.id,x])))})},[]);
- return <Dialog title="Staff: latest bookings" onClose={onClose}><p>{msg}</p><ul>{rows.map(q=><Row key={q.id} q={q} customer={people[q.user_id]}/>)}</ul></Dialog>;
+ return <Dialog title="Staff: latest bookings" onClose={onClose}><p>{msg}</p><ul>{rows.map(q=><Row key={q.id} q={q} customer={people[q.user_id]}/>)}</ul><Receipts/></Dialog>;
 }
