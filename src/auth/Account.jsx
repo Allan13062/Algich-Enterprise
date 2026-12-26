@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {supabase} from '../lib/supabase.js';
 import {useAuth} from './AuthProvider.jsx';
+import Receipts from './Receipts.jsx';
 import PayButton from './PayButton.jsx';
 import Dialog from './Dialog.jsx';
 export default function Account({onClose,onStaff}){
@@ -28,6 +29,7 @@ export default function Account({onClose,onStaff}){
   <h4 className="font-head font-semibold mt-4">My requests</h4>
   {!quotes.length&&<p>No requests yet.</p>}
   <ul>{quotes.map(q=><li key={q.id} className="border-t py-2"><b>{q.service}</b> ({q.status}), {new Date(q.created_at).toLocaleDateString()}<p className="text-sm">{Object.entries(q.details).map(([k,v])=>k+': '+v).join(', ')}</p><PayButton quote={q} phone={profile.phone}/></li>)}</ul>
+  <Receipts userId={user.id}/>
   {staff&&<button className="btn mr-3" onClick={onStaff}>Staff screen</button>}
   <button className="underline mt-3" onClick={async()=>{await supabase.auth.signOut();onClose()}}>Sign out</button>
  </Dialog>;
